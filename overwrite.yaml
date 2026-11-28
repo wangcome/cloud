@@ -61,9 +61,6 @@ dns:
   nameserver:
     - https://alidns.com
     - https://doh.pub
-  proxy-server-nameserver:
-    - https://alidns.com
-    - https://doh.pub
   fallback:
     - https://1.1.1
     - https://8.8.8
