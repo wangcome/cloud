@@ -75,7 +75,7 @@ dns:
       - 0.0.0.0/32
 
 # 节点占位（Sub-Store 会自动将节点注入此处）
-proxies:
+
 
 # 策略组定义
 proxy-groups:
