@@ -60,6 +60,8 @@ dns:
     - "+.market.xiaomi.com"
   default-nameserver:
     - 223.5.5.5
+    - "[2400:3200::1]"
+    - "[2402:4e00::]"
   nameserver:
     - https://dns.alidns.com/dns-query
     - https://doh.pub/dns-query
