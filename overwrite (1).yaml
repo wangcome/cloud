@@ -6,7 +6,7 @@
 mixed-port: 7890
 allow-lan: true
 bind-address: "*"
-ipv6: false
+ipv6: ture
 unified-delay: true
 tcp-concurrent: true
 log-level: info
