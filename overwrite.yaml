@@ -1,7 +1,7 @@
 mixed-port: 7890
 allow-lan: true
 bind-address: "*"
-ipv6: ture
+ipv6: true
 unified-delay: true
 tcp-concurrent: true
 log-level: info
@@ -35,17 +35,17 @@ sniffer:
 # 入站
 tun:
   enable: true
-  stack: mixed   # 内核版本大于 v1.19.31 可改为 system 或 mixed
+  stack: mixed
   dns-hijack: ["any:53", "tcp://any:53"]
   auto-route: true
   auto-redirect: true
   auto-detect-interface: true
 
-# DNS模块（防泄露配置）
+# DNS模块（已开启 IPv6 + 防泄露配置）
 dns:
   enable: true
   cache-algorithm: arc
-  ipv6: ture
+  ipv6: true
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.0/16
   fake-ip-filter-mode: blacklist
@@ -58,6 +58,8 @@ dns:
   default-nameserver:
     - 223.5.5.5
     - 119.29.29.29
+    - "[2400:3200::1]"
+    - "[2402:4e00::]"
   nameserver:
     - https://alidns.com
     - https://doh.pub
@@ -67,15 +69,13 @@ dns:
   fallback:
     - https://1.1.1
     - https://8.8.8
+    - https://dns.google
   fallback-filter:
     geoip: true
     geoip-code: CN
     ipcidr:
       - 240.0.0.0/4
       - 0.0.0.0/32
-
-# 节点占位（Sub-Store 会自动将节点注入此处）
-proxies:
 
 # 策略组定义
 proxy-groups:
@@ -95,7 +95,7 @@ proxy-groups:
   - name: 🏠 自建节点
     type: select
     include-all: true
-    filter: "(?i)ZJ"
+    filter: "(?i)(ZJ|K-hy|K-reality|Ka-hy|Ka-reality|O_Jap|R-hy|R1-reality)"
 
   - name: 🐸 手动切换
     type: select
@@ -178,7 +178,7 @@ proxy-groups:
       - REJECT
       - DIRECT
 
-# 远程规则集（已添加 gh-proxy 加速）
+# 远程规则集（已补全完整路径并添加 gh-proxy 加速）
 rule-providers:
   LocalAreaNetwork:
     type: http
