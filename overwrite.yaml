@@ -1,7 +1,7 @@
 mixed-port: 7890
 allow-lan: true
 bind-address: "*"
-ipv6: true
+ipv6: ture
 unified-delay: true
 tcp-concurrent: true
 log-level: info
@@ -45,7 +45,7 @@ tun:
 dns:
   enable: true
   cache-algorithm: arc
-  ipv6: false
+  ipv6: ture
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.0/16
   fake-ip-filter-mode: blacklist
@@ -61,6 +61,9 @@ dns:
   nameserver:
     - https://alidns.com
     - https://doh.pub
+  proxy-server-nameserver:
+    - https://alidns.com
+    - https://doh.pub
   fallback:
     - https://1.1.1
     - https://8.8.8
@@ -72,7 +75,7 @@ dns:
       - 0.0.0.0/32
 
 # 节点占位（Sub-Store 会自动将节点注入此处）
-
+proxies:
 
 # 策略组定义
 proxy-groups:
